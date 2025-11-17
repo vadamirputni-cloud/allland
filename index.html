@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alliance Boys Student Portal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef1f7;
+            margin: 0;
+        }
+
+        /* LOGIN PAGE */
+        #loginPage {
+            width: 90%;
+            max-width: 350px;
+            margin: 120px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #aaa;
+            text-align: center;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #666;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: #003366;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            background: #003366;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-icon {
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .side-menu {
+            width: 250px;
+            background: #002244;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: -260px;
+            padding-top: 20px;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .side-menu.open { left: 0; }
+
+        .side-menu a {
+            display: block;
+            padding: 14px;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .side-menu a:hover { background: #003d7a; }
+
+        /* GENERAL PAGE */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 0 8px #bbb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        textarea {
+            width: 95%;
+            height: 120px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+    <h2>Alliance Boys Portal</h2>
+    <h3>Student Login</h3>
+
+    <input id="adm" type="text" placeholder="Admission Number">
+    <input id="password" type="password" placeholder="Password">
+
+    <button class="btn" onclick="login()">Login</button>
+
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- ===== SIDE MENU ===== -->
+<div id="sideMenu" class="side-menu hidden">
+    <a onclick="showDashboard()">Dashboard</a>
+    <a onclick="showFinance()">Finance</a>
+    <a onclick="showScores()">Scores</a>
+    <a onclick="showELearning()">eLearning</a>
+    <a onclick="showNotices()">Notices</a>
+    <a onclick="showEnquiries()">Enquiries</a>
+    <a onclick="logout()">Logout</a>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboardPage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>Welcome, Alladin</h3>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h3>Fee Status</h3>
+            <p><b>Paid:</b> KES <span id="paid"></span></p>
+            <p><b>Owed:</b> KES <span id="owed"></span></p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FINANCE PAGE ===== -->
+<div id="financePage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>Finance</h3>
+    </div>
+
+    <div class="container">
+        <h3>Current Fee Status</h3>
+        <p>Paid: KES <span id="f_paid"></span></p>
+        <p>Owed: KES <span id="f_owed"></span></p>
+
+        <h3>Pay Fees (Simulated M-Pesa)</h3>
+        <input id="amount" type="number" placeholder="Enter amount">
+        <button class="btn" onclick="payFees()">Pay Now</button>
+        <p id="message"></p>
+    </div>
+</div>
+
+<!-- ===== SCORES PAGE ===== -->
+<div id="scoresPage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>Scores</h3>
+    </div>
+
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Form</th>
+                    <th>English</th>
+                    <th>Kiswahili</th>
+                    <th>Maths</th>
+                    <th>Physics</th>
+                    <th>Chemistry</th>
+                    <th>Business</th>
+                    <th>Computer</th>
+                </tr>
+            </thead>
+            <tbody id="scoreTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== ELEARNING ===== -->
+<div id="eLearningPage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>eLearning</h3>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h3>Learning Materials</h3>
+            <p>Available soon...</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== NOTICES ===== -->
+<div id="noticesPage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>Notices</h3>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <p>• Midterm begins next Friday</p>
+            <p>• Bring full uniform on Monday</p>
+            <p>• Exam timetable released</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STUDENT ENQUIRIES ===== -->
+<div id="enquiriesPage" class="hidden">
+    <div class="navbar">
+        <span class="menu-icon" onclick="toggleMenu()">☰</span>
+        <h3>Student Enquiries</h3>
+    </div>
+
+    <div class="container">
+        <textarea id="queryBox" placeholder="Write your enquiry..."></textarea>
+        <button class="btn" onclick="submitQuery()">Submit</button>
+        <p id="queryMsg"></p>
+    </div>
+</div>
+
+<footer>
+    © 2025 Alliance Boys | Student Portal
+</footer>
+
+<script>
+/* ===== LOGIN FUNCTION — FIXED ===== */
+function login() {
+    let adm = document.getElementById("adm").value.trim();
+    let pass = document.getElementById("password").value.trim();
+
+    if (adm === "" || pass === "") {
+        document.getElementById("error").innerHTML = "Enter admission & password!";
+        return;
+    }
+
+    // Save session
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("paid", 0);
+    localStorage.setItem("owed", 15000);
+
+    // Hide login, show dashboard + menu
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("sideMenu").classList.remove("hidden");
+    showDashboard();
+}
+
+/* ===== MENU ===== */
+function toggleMenu() {
+    document.getElementById("sideMenu").classList.toggle("open");
+}
+
+/* ===== PAGE CONTROL ===== */
+function hideAll() {
+    dashboardPage.classList.add("hidden");
+    financePage.classList.add("hidden");
+    scoresPage.classList.add("hidden");
+    eLearningPage.classList.add("hidden");
+    noticesPage.classList.add("hidden");
+    enquiriesPage.classList.add("hidden");
+}
+
+function showDashboard() {
+    hideAll();
+    dashboardPage.classList.remove("hidden");
+    paid.innerHTML = localStorage.getItem("paid");
+    owed.innerHTML = localStorage.getItem("owed");
+}
+
+function showFinance() {
+    hideAll();
+    financePage.classList.remove("hidden");
+    f_paid.innerHTML = localStorage.getItem("paid");
+    f_owed.innerHTML = localStorage.getItem("owed");
+}
+
+function showScores() {
+    hideAll();
+    scoresPage.classList.remove("hidden");
+    loadScores();
+}
+
+function showELearning() {
+    hideAll();
+    eLearningPage.classList.remove("hidden");
+}
+
+function showNotices() {
+    hideAll();
+    noticesPage.classList.remove("hidden");
+}
+
+function showEnquiries() {
+    hideAll();
+    enquiriesPage.classList.remove("hidden");
+}
+
+/* ===== FEES PAYMENT ===== */
+function payFees() {
+    let amt = Number(document.getElementById("amount").value);
+
+    if (amt <= 0) {
+        message.innerHTML = "Enter valid amount!";
+        return;
+    }
+
+    let newPaid = Number(localStorage.getItem("paid")) + amt;
+    let newOwed = Number(localStorage.getItem("owed")) - amt;
+
+    if (newOwed < 0) newOwed = 0;
+
+    localStorage.setItem("paid", newPaid);
+    localStorage.setItem("owed", newOwed);
+
+    message.innerHTML = "Payment successful!";
+    showFinance();
+}
+
+/* ===== SCORES ===== */
+function loadScores() {
+    let scores = [
+        [65,60,70,66,75,72,80],
+        [67,62,71,70,78,74,83],
+        [70,64,75,72,80,76,85],
+        [72,66,78,74,82,78,87],
+        [74,68,80,76,83,80,88],
+        [75,70,82,78,85,82,90]
+    ];
+
+    scoreTable.innerHTML = "";
+
+    for (let i = 0; i < 6; i++) {
+        scoreTable.innerHTML += `
+        <tr>
+            <td>Form ${i+1}</td>
+            <td>${scores[i][0]}</td>
+            <td>${scores[i][1]}</td>
+            <td>${scores[i][2]}</td>
+            <td>${scores[i][3]}</td>
+            <td>${scores[i][4]}</td>
+            <td>${scores[i][5]}</td>
+            <td>${scores[i][6]}</td>
+        </tr>`;
+    }
+}
+
+/* ===== ENQUIRIES ===== */
+function submitQuery() {
+    let txt = document.getElementById("queryBox").value.trim();
+
+    if (txt === "") {
+        queryMsg.innerHTML = "Please enter a message.";
+        return;
+    }
+
+    queryMsg.innerHTML = "Your enquiry has been sent!";
+    document.getElementById("queryBox").value = "";
+}
+
+/* ===== LOGOUT ===== */
+function logout() {
+    localStorage.clear();
+    location.reload();
+}
+</script>
+
+</body>
+</html>
